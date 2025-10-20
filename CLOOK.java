@@ -1,0 +1,39 @@
+import java.util.ArrayList;
+import java.util.Collections;
+
+public class CLOOK {
+    public static void main(String[] args) {
+        int n = 8;
+        ArrayList<Integer> requests = new ArrayList<>();
+        requests.add(98);
+        requests.add(183);
+        requests.add(37);
+        requests.add(122);
+        requests.add(14);
+        requests.add(124);
+        requests.add(65);
+        requests.add(67);
+        int head = 53;
+
+        System.out.println("Disk requests: 98, 183, 37, 122, 14, 124, 65, 67");
+        System.out.println("Initial head position: " + head);
+
+        int totalSeekTime = 0;
+        Collections.sort(requests);
+
+        for (int i = 0; i < requests.size(); i++) {
+            if (requests.get(i) >= head) {
+                totalSeekTime += Math.abs(head - requests.get(i));
+                head = requests.get(i);
+            }
+        }
+        for (int i = 0; i < requests.size(); i++) {
+            if (requests.get(i) < head) {
+                totalSeekTime += Math.abs(head - requests.get(i));
+                head = requests.get(i);
+            }
+        }
+
+        System.out.println("\nTotal seek time: " + totalSeekTime);
+    }
+}
